@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>全国４７都道府県ガチャ</title>
+        <link rel="stylesheet" href="CSS/style.css" >
+    </head>
+<body>
+
+    <main class="container">
+        <h1>全国47都道府県ガチャ</h1>
+
+        <section class="status">
+            <h2>図鑑コンプリート状況</h2>
+            <p id="collectionCount">0 / 47 都道府県</p>
+            <p>謎の石の排出率：1%</p>
+        </section>
+
+        <section class="gacha">
+            <button id="singleButton">単発ガチャ</button>
+            <button id="tenButton">10連ガチャ</button>
+        </section>
+
+        <section class="results">
+            <h2>ガチャ結果</h2>
+            <div id="resultArea">
+                <p>ガチャを回してください！</p>
+            </div>
+        </section>
+
+        <section class="collection">
+            <h2>都道府県図鑑</h2>
+            <div id="collectionArea"></div>
+        </section>
+    </main>
+
+    <script src="JS/gacha.js"></script>
+</body>
+</html>
