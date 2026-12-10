@@ -1,3 +1,4 @@
+
 // 47都道府県のデータ
 const prefectures = [
     "北海道",
@@ -15,15 +16,16 @@ const prefectures = [
 const missItem = "謎の石";
 
 // 獲得済みの都道府県
-const collected = new set();
- // HTMLの要素を取得
- const singleButton = document.getElementById("singleButton");
- const tenButton = document.getElementById("tenButton");
- const resuleArea = document.getElementById("resulArea");
- const collectionCount = document.getElementById("collectionCount");
- const collectionArea = document.getElementById("collectionArea");
-  
- // 単発ガチャ
+const collected = new Set();
+
+// HTMLの要素を取得
+const singleButton = document.getElementById("singleButton");
+const tenButton = document.getElementById("tenButton");
+const resultArea = document.getElementById("resultArea");
+const collectionCount = document.getElementById("collectionCount");
+const collectionArea = document.getElementById("collectionArea");
+
+// 単発ガチャ
 singleButton.addEventListener("click", () => {
     playGacha(1);
 });
@@ -33,12 +35,12 @@ tenButton.addEventListener("click", () => {
     playGacha(10);
 });
 
-//ガチャを回す
-function playGacha(count){
+// ガチャを回す
+function playGacha(count) {
 
-    resulArea.innerHTML = "";
+    resultArea.innerHTML = "";
 
-    for (let i = 0; i < count; i++){
+    for (let i = 0; i < count; i++) {
 
         const result = drawGacha();
 
@@ -49,30 +51,32 @@ function playGacha(count){
     checkComplete();
 }
 
-function drawGacha(){
+// 抽選処理
+function drawGacha() {
 
-    //1%の確率で謎の石
-    if(Math.random() < 0.01){
-        return{
-            name:missItem,
-            isMiss:true,
-            isNew:false
+    // 1%の確率で謎の石
+    if (Math.random() < 0.01) {
+        return {
+            name: missItem,
+            isMiss: true,
+            isNew: false
         };
     }
 
-    //都道府県をランダムに選択
+    // 都道府県をランダムに選択
     const index = Math.floor(Math.random() * prefectures.length);
     const name = prefectures[index];
 
-    //初めて出たか確認
+    // 初めて出たか確認
     const isNew = !collected.has(name);
 
+    // 獲得済みに登録
     collected.add(name);
 
-    return{
+    return {
         name: name,
-        isMiss:false,
-        isNew:isNew
+        isMiss: false,
+        isNew: isNew
     };
 }
 
@@ -106,17 +110,17 @@ function showResult(result) {
     resultArea.appendChild(card);
 }
 
-//図鑑を更新
-function updateCollection(){
+// 図鑑を更新
+function updateCollection() {
 
-    collectionCount.textContent = 
-         `${collected.size} / 47 都道府県`;
+    collectionCount.textContent =
+        `${collected.size} / 47 都道府県`;
 
-         collectionArea.innerHTML = "";
+    collectionArea.innerHTML = "";
 
-         prefectures.forEach(name =>{
+    prefectures.forEach(name => {
 
-            const card = document.createElement("div");
+        const card = document.createElement("div");
         card.classList.add("prefecture-card");
 
         if (collected.has(name)) {
@@ -141,4 +145,3 @@ function checkComplete() {
 
 // 最初の図鑑を表示
 updateCollection();
-   
