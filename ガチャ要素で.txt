@@ -15,3 +15,9 @@ docker stop prefecture-game
 docker rm prefecture-game
 docker build -t prefecture-gacha .
 docker run -d -p 8080:80 --name prefecture-game prefecture-gacha
+
+images
+CSS/styke.css
+JS/gacha.js
+Dockerfile
+index.html

@@ -25,6 +25,11 @@ const resultArea = document.getElementById("resultArea");
 const collectionCount = document.getElementById("collectionCount");
 const collectionArea = document.getElementById("collectionArea");
 
+//画像の場所を取得する
+function getImagePath(name){
+    return `image/$(name).png`;
+}
+
 // 単発ガチャ
 singleButton.addEventListener("click", () => {
     playGacha(1);
@@ -70,7 +75,7 @@ function drawGacha() {
     // 初めて出たか確認
     const isNew = !collected.has(name);
 
-    // 獲得済みに登録
+    // 獲得済みに登録s
     collected.add(name);
 
     return {
@@ -102,6 +107,11 @@ function showResult(result) {
         }
 
         card.innerHTML = `
+        <img
+            src="${getImagePath(result.name)}"
+            alt="${result.name}"
+            class="prefecture-image"
+        >
             <h3>${result.name}</h3>
             <p>${result.isNew ? "NEW！初獲得！" : "重複！"}</p>
         `;
@@ -124,10 +134,20 @@ function updateCollection() {
         card.classList.add("prefecture-card");
 
         if (collected.has(name)) {
-            card.textContent = name;
+            card.innerHTML = `
+            <img
+                src="${getImagePath(name)}"
+                alt="${name}"
+                class="prefecture-image"
+                >
+                <p>${name}</p>
+            `;
         } else {
             card.classList.add("locked");
-            card.textContent = "？？？";
+            card.innerHTML =`
+            <div class="unknown-image">?</div>
+            <p>???</p>
+            `;
         }
 
         collectionArea.appendChild(card);
